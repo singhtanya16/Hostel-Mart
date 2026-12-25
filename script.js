@@ -601,8 +601,8 @@ function displayGroup() {
 
             qrPreview.src = currentGroup.qrCode.startsWith("http")
                 ? currentGroup.qrCode
-                : `http://localhost:5000${currentGroup.qrCode}`;
 
+                : `${API_ORIGIN}${currentGroup.qrCode}`;
             qrPreview.classList.remove("hidden");
 
         } else {
@@ -1387,7 +1387,7 @@ async function loadMemberPaymentSection() {
 
             qrImage.src = details.qrCode.startsWith("http")
                 ? details.qrCode
-                : `http://localhost:5000${details.qrCode}`;
+                : `${API_ORIGIN}${details.qrCode}`;
 
             qrImage.classList.remove("hidden");
 

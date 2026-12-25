@@ -1,4 +1,5 @@
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://hostelmart-backend-7eaw.onrender.com/api";
+const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 // Reusable API request function
 async function apiRequest(endpoint, options = {}) {
 

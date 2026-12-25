@@ -166,7 +166,7 @@ ${isOrganiser ? `
             ${group.qrCode ? `
                 <p>Current QR Code:</p>
                 <img
-                    src="http://localhost:5000${group.qrCode}"
+                    src="${API_ORIGIN}${group.qrCode}"
                     alt="UPI QR Code"
                     class="upi-qr-preview"
                     width="150"

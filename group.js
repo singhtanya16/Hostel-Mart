@@ -86,7 +86,7 @@ async function loadOrganiserPaymentDetails() {
                 <h4>Scan QR Code to Pay</h4>
 
                 <img
-                    src="http://localhost:5000${paymentData.qrCode}"
+                    src="${API_ORIGIN}${paymentData.qrCode}"
                     alt="Organiser UPI QR Code"
                     width="200"
                 >
