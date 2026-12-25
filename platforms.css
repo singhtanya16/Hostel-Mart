@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #111;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #1b1b1b;
+    border-bottom: 1px solid #333;
+}
+
+header h2 span {
+    color: #e32636;
+}
+
+header a {
+    color: #e32636;
+    text-decoration: none;
+}
+
+/* MAIN */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+main h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+/* GROUP SECTION */
+
+.group-section {
+    background: #1c1c1c;
+    padding: 25px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.group-section label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.group-section input {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px;
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    margin-right: 10px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.group-section input:focus {
+    border-color: #e32636;
+}
+
+button {
+    padding: 13px 22px;
+    background: #e32636;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #bd1727;
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+#group-message {
+    margin-top: 12px;
+    color: #4ade80;
+}
+
+/* PLATFORM CARDS */
+
+#platform-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.platform-card {
+    background: #1c1c1c;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 28px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.platform-card:hover {
+    border-color: #e32636;
+    transform: translateY(-4px);
+}
+
+.platform-card.selected {
+    border-color: #e32636;
+    background: #291719;
+}
+
+.platform-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.platform-card p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.platform-card a {
+    color: #e32636;
+    text-decoration: none;
+}
+
+/* SELECTION */
+
+.selection-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.selection-section h3 {
+    margin-bottom: 20px;
+    color: #e32636;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    main {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    #platform-container {
+        grid-template-columns: 1fr;
+    }
+
+    .group-section input {
+        max-width: 100%;
+    }
+}
+#open-shopping-app-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 14px 28px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#open-shopping-app-btn:hover {
+    background: #b20710;
+    transform: scale(1.05);
+}

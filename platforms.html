@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HostelMart | Choose Platform</title>
+
+    <link rel="stylesheet" href="platforms.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>Hostel<span>Mart</span></h2>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <main>
+
+        <h1>Choose Your Shopping Platform</h1>
+
+        <p class="subtitle">
+            Select one platform for your group's shopping.
+        </p>
+
+        <!-- GROUP INFORMATION -->
+
+        <section class="group-section">
+
+            <label for="group-code">Enter Group Code</label>
+
+            <input
+                type="text"
+                id="group-code"
+                placeholder="Example: HM8506"
+            >
+
+            <button id="load-group-btn">
+                Load Group
+            </button>
+
+            <p id="group-message"></p>
+
+        </section>
+
+
+        <!-- PLATFORM CARDS -->
+
+        <section class="platform-section">
+
+            <div id="platform-container">
+
+                <h3>Loading shopping platforms...</h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONFIRM SELECTION -->
+
+        <section class="selection-section">
+
+            <h3 id="selected-platform">
+                No platform selected
+            </h3>
+
+            <button id="confirm-platform-btn" disabled>
+                Confirm Platform
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="platforms.js"></script>
+
+</body>
+
+</html>

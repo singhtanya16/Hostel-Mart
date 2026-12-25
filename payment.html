@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HostelMart | Group Payment</title>
+
+    <link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>Hostel<span>Mart</span></h2>
+        <a id="back-link" href="dashboard.html">← Back to Dashboard</a>
+    </header>
+
+    <main>
+
+        <h1>Group Payment</h1>
+
+        <p class="subtitle">
+            Manage your contribution to the group order.
+        </p>
+
+
+        <!-- GROUP INFORMATION -->
+
+        <section class="payment-card">
+
+            <h2>Group Information</h2>
+
+            <div id="order-info">
+                Loading group details...
+            </div>
+
+            <div id="organiser-controls"
+                style="display: none; margin-top: 20px;">
+
+                <button type="button" id="start-payment-round-btn">
+                    Start Payment Round
+                </button>
+
+                <p id="round-message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORGANISER PAYMENT DETAILS -->
+
+        <section class="payment-card">
+
+            <h2>Pay the Organiser</h2>
+
+            <div id="organiser-details">
+                Loading organiser details...
+            </div>
+
+        </section>
+
+
+        <!-- MEMBER CONTRIBUTION -->
+
+        <section class="payment-card">
+
+            <h2>Your Contribution</h2>
+
+            <div id="my-contribution">
+                Loading contribution...
+            </div>
+
+            <form id="payment-form">
+
+                <label for="transactionReference">
+                    UPI Transaction Reference
+                </label>
+
+                <input
+                    type="text"
+                    id="transactionReference"
+                    placeholder="Enter UPI transaction reference"
+                    required
+                    maxlength="100"
+                >
+
+                <button type="submit">
+                    Submit Payment Details
+                </button>
+
+            </form>
+
+            <p id="payment-message"></p>
+
+        </section>
+
+
+        <!-- ORGANISER VERIFICATION PANEL -->
+
+        <section class="payment-card"
+            id="organiser-verification-section"
+            style="display: none;">
+
+            <h2>Verify Member Payments</h2>
+
+            <p>
+                Check each submitted transaction in your UPI or
+                banking application before verifying it.
+            </p>
+
+            <div id="organiser-payment-list">
+                Loading member payments...
+            </div>
+
+            <button
+                type="button"
+                id="refresh-payments-btn">
+
+                Refresh Payments
+
+            </button>
+
+            <p id="verification-message"></p>
+
+        </section>
+
+
+        <!-- GROUP PAYMENT STATUS -->
+
+        <section class="payment-card">
+
+            <h2>Group Payment Status</h2>
+
+            <div id="payment-status">
+                Loading payment status...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="api.js"></script>
+    <script src="payment.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HostelMart | Shop Together</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            <h2>Hostel<span>Mart</span></h2>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#shopping">Shopping</a>
+            <a href="#group-section">My Group</a>
+            <a href="#live-groups">Live Groups</a>
+            <a href="orders.html">My Orders</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+        <div class="nav-right">
+
+            <button class="cart-btn"
+                onclick="document.getElementById('group-cart').scrollIntoView({behavior:'smooth'})">
+                Group Cart
+            </button>
+
+            <div id="user-section"></div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Shop Together.<br>
+                <span>Save Together.</span>
+            </h1>
+
+            <p>
+                Combine your hostel shopping with friends.
+                Add products from your favourite shopping platform
+                and share the additional charges.
+            </p>
+
+            <button onclick="document.getElementById('group-section').scrollIntoView({behavior:'smooth'})">
+                Start Shopping
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- YOUR SHOPPING GROUP -->
+
+    <section class="group-section" id="group-section">
+
+        <h2>Your Shopping Group</h2>
+
+        <p class="section-subtitle">
+            Create a group or join your friends using their group code.
+        </p>
+
+        <div class="group-actions">
+
+            <!-- CREATE GROUP CARD -->
+
+            <div class="group-action-card">
+
+                <h3>Create a Group</h3>
+
+                <p>
+                    Start a new shopping group and invite your hostel friends.
+                </p>
+
+                <button onclick="createGroup()">
+                    + Create Group
+                </button>
+
+            </div>
+
+
+            <!-- JOIN GROUP CARD -->
+
+            <div class="group-action-card">
+
+                <h3>Join a Group</h3>
+
+                <p>
+                    Enter your friend's group code to join their shopping group.
+                </p>
+
+                <label for="join-group-code">Enter Group Code</label>
+
+                <input type="text" id="join-group-code" placeholder="Example: HM7697" maxlength="6">
+
+                <button onclick="joinGroup()">
+                    Join Group
+                </button>
+
+                <p id="join-group-message"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- GROUP INFORMATION -->
+
+        <div id="group-details">
+
+            <h3>Group Information</h3>
+
+            <p>Group Code: <span id="group-code">-</span></p>
+
+            <p>Group Total: <span id="group-total">₹0</span></p>
+
+            <p>Group Status: <span id="group-status">Not Joined</span></p>
+
+            <div class="progress-container">
+                <div id="group-progress-fill"></div>
+            </div>
+
+            <h3>Group Members</h3>
+
+            <div id="group-members"></div>
+
+            <!-- ORGANISER PAYMENT SETUP -->
+
+            <div id="organiser-payment-setup" class="organiser-payment-setup hidden">
+
+                <h3>Set Up Group Payments</h3>
+
+                <p>
+                    Choose either a UPI ID or upload your UPI QR code.
+                    You don't need both.
+                </p>
+
+                <!-- UPI OPTION -->
+
+                <div class="payment-option">
+
+                    <h4>Option 1: UPI ID</h4>
+
+                    <input type="text" id="organiser-upi-id" placeholder="Example: name@upi">
+
+                </div>
+
+                <!-- QR OPTION -->
+
+                <div class="payment-option">
+
+                    <h4>Option 2: Upload QR Code</h4>
+
+                    <input type="file" id="organiser-qr-upload" accept="image/png,image/jpeg,image/jpg">
+
+                    <img id="organiser-qr-preview" class="hidden" alt="UPI QR Preview">
+
+                </div>
+
+                <!-- ACCOUNT HOLDER -->
+
+                <div class="payment-option">
+
+                    <label for="organiser-account-name">
+                        Account Holder Name (Optional)
+                    </label>
+
+                    <input type="text" id="organiser-account-name" placeholder="Enter account holder name">
+
+                </div>
+
+                <button onclick="saveOrganiserPaymentDetails()">
+                    Save Payment Details
+                </button>
+
+                <p id="organiser-payment-message"></p>
+
+                        </div>
+
+            <!-- MEMBER PAYMENT SECTION -->
+
+            <div id="member-payment-section" class="member-payment-section hidden">
+
+                <h3>Group Payment</h3>
+
+                <p id="payment-round-status">
+                    Waiting for the organiser to start the payment round.
+                </p>
+
+                <div id="member-payment-details">
+
+                    <p>
+                        Payment Amount:
+                        <strong id="member-payment-amount">₹0</strong>
+                    </p>
+
+                    <p>
+                        UPI ID:
+                        <strong id="member-payment-upi">Not available</strong>
+                    </p>
+
+                    <p>
+                        Account Holder:
+                        <strong id="member-payment-account-name">Not provided</strong>
+                    </p>
+
+                    <img
+                        id="member-payment-qr"
+                        class="hidden"
+                        alt="Organiser UPI QR Code"
+                    >
+
+                </div>
+
+                <div id="member-payment-submit">
+
+                    <label for="upi-transaction-ref">
+                        UPI Transaction Reference
+                    </label>
+
+                    <input
+                        type="text"
+                        id="upi-transaction-ref"
+                        placeholder="Enter transaction reference"
+                        maxlength="100"
+                    >
+
+                    <button onclick="submitMemberPayment()">
+                        Submit Payment Reference
+                    </button>
+
+                </div>
+
+                <p id="member-payment-message"></p>
+
+            </div>
+
+            <!-- ORGANISER EXTERNAL ORDER CONFIRMATION -->
+
+<div id="external-order-section" class="external-order-section hidden">
+
+    <h3>Confirm External Order</h3>
+
+    <p id="external-order-payment-status">
+        Checking group payment status...
+    </p>
+
+    <div class="external-order-summary">
+
+        <p>
+            External Bill:
+            <strong id="external-order-bill">₹0</strong>
+        </p>
+
+        <p>
+            Selected Platform:
+            <strong id="external-order-platform">Not selected</strong>
+        </p>
+
+    </div>
+
+    <label for="external-order-id">
+        External Order ID
+    </label>
+
+    <input
+        type="text"
+        id="external-order-id"
+        placeholder="Enter Blinkit / Zepto order ID"
+        maxlength="100"
+    >
+
+    <button
+        id="confirm-external-order-btn"
+        onclick="confirmExternalOrder()"
+        disabled
+    >
+        Confirm Order Placed
+    </button>
+
+    <p id="external-order-message"></p>
+
+</div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= LIVE GROUPS ================= -->
+
+    <section class="live-groups-section" id="live-groups">
+
+        <div class="section-heading">
+            <h2>Live <span>Shopping Groups</span></h2>
+
+            <p>
+                Discover active shopping groups and join other hostel students.
+            </p>
+        </div>
+
+        <div class="live-groups-header">
+            <button onclick="loadLiveGroups()">
+                ↻ Refresh Groups
+            </button>
+        </div>
+
+        <div id="live-groups-container">
+
+            <p class="live-groups-message">
+                Loading live groups...
+            </p>
+
+        </div>
+
+    </section>
+    <section class="shopping-section" id="shopping">
+
+        <h2>Group Shopping</h2>
+
+        <p class="section-subtitle">
+            Shop from your group's selected e-commerce platform.
+        </p>
+
+        <!-- SELECTED PLATFORM -->
+
+        <div class="selected-platform-card">
+
+            <h3>Selected Shopping Platform</h3>
+
+            <p id="selected-platform-name">
+                No platform selected
+            </p>
+
+            <p id="selected-platform-message">
+                Create or join a group and select a shopping platform first.
+            </p>
+
+            <button id="open-platform-btn" onclick="openShoppingPlatform()" disabled>
+                Open Shopping Platform
+            </button>
+
+            <button onclick="window.location.href='platforms.html'">
+                Select / Change Platform
+            </button>
+
+        </div>
+
+        <!-- ADD PRODUCT USING URL -->
+
+        <div class="add-product-card">
+
+            <h3>Add Product to Group</h3>
+
+            <p>
+                Copy the actual product link from the shopping app
+                and paste it below.
+            </p>
+
+            <form id="add-product-form">
+
+                <label for="product-url">
+                    Product URL
+                </label>
+
+                <input type="url" id="product-url" placeholder="https://www.example.com/product..." required>
+
+                <label for="product-quantity">
+                    Quantity
+                </label>
+
+                <input type="number" id="product-quantity" value="1" min="1" step="1" required>
+
+                <button type="submit" id="add-product-btn">
+                    Add to Group Cart
+                </button>
+
+            </form>
+
+            <div id="product-message"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GROUP CART -->
+
+    <section class="group-cart-section" id="group-cart">
+
+        <h2>Group Cart</h2>
+
+        <p class="section-subtitle">
+            Products added by all group members.
+        </p>
+
+        <div id="group-items">
+
+            <div class="empty-cart">
+
+                <h3>No Group Products Yet</h3>
+
+                <p>
+                    Add products from your selected shopping platform.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h3>
+                Verified Product Subtotal:
+                <span id="group-cart-total">₹0</span>
+            </h3>
+
+            <p id="cart-verification-status">
+                Product prices must be verified by the organiser.
+            </p>
+
+            <button onclick="checkout()" id="checkout-btn" disabled>
+                Proceed to Group Checkout
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Hostel<span>Mart</span></h2>
+
+        <p>
+            Making hostel shopping easier, smarter and more affordable.
+        </p>
+
+        <p>
+            © 2026 HostelMart. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

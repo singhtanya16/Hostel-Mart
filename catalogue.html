@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Catalogue | HostelMart</title>
+
+    <link rel="stylesheet" href="catalogue.css">
+</head>
+
+<body>
+
+    <header class="catalogue-header">
+        <h1>HostelMart</h1>
+        <p>Shop together. Save together.</p>
+    </header>
+
+    <main class="catalogue-container">
+
+        <h2>Explore Products</h2>
+
+        <p>
+            Browse everyday essentials and add them to your
+            hostel group's shared cart.
+        </p>
+
+        <!-- GROUP CODE -->
+        <section class="group-selection">
+
+            <label for="group-code">Your Group Code</label>
+
+            <input
+                type="text"
+                id="group-code"
+                placeholder="Enter group code (e.g. HM1342)"
+            >
+
+        </section>
+
+        <!-- SEARCH AND FILTERS -->
+        <section class="catalogue-controls">
+
+            <input
+                type="text"
+                id="product-search"
+                placeholder="Search products..."
+            >
+
+            <!-- CATEGORY FILTER -->
+            <select id="category-filter">
+
+                <option value="All">All Categories</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Snacks & Beverages">Snacks & Beverages</option>
+                <option value="Personal Care">Personal Care</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Household Essentials">Household Essentials</option>
+
+            </select>
+
+            <!-- PRICE SORT -->
+            <select id="price-sort">
+
+                <option value="default">Sort by Price</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+
+            </select>
+
+            <button id="search-btn">
+                Search
+            </button>
+
+        </section>
+
+        <!-- STATUS MESSAGE -->
+        <p id="catalogue-message"></p>
+
+        <!-- PRODUCTS -->
+        <section
+            id="products-grid"
+            class="products-grid"
+        >
+
+            <p>Loading products...</p>
+
+                </section>
+
+        <!-- PAGINATION -->
+        <div id="pagination" class="pagination"></div>
+
+        <!-- GROUP CART -->
+        <div class="cart-navigation">
+
+            <button
+                id="view-group-btn"
+                class="view-cart-btn"
+            >
+                View Group Cart
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="catalogue.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HostelMart | Group Checkout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #111;
+            color: white;
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: white;
+        }
+
+        header span {
+            color: #ff3030;
+        }
+
+        button {
+            background: #ff3030;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #d91f1f;
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .back-btn {
+            background: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #ff4545;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span:first-child {
+            color: #aaa;
+        }
+
+        .product-card,
+        .member-card {
+            background: #252525;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .product-card p,
+        .member-card p {
+            color: #bbb;
+            margin-top: 8px;
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .highlight {
+            color: #ff4545;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #292929;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff3030;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #ff7777;
+        }
+
+        .success {
+            color: #5ce28a;
+        }
+
+        .notice {
+            background: #292323;
+            border-left: 4px solid #ff3030;
+            padding: 15px;
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .payment-details {
+            background: #252525;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        #qr-preview {
+            max-width: 200px;
+            max-height: 200px;
+            display: none;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>Hostel<span>Mart</span></h2>
+
+        <button class="back-btn"
+            onclick="window.location.href='index.html'">
+            ← Back to Shopping
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+        <h1>Group Checkout</h1>
+
+        <p class="subtitle">
+            Review your group products and complete the external shopping process.
+        </p>
+
+
+        <!-- GROUP INFORMATION -->
+
+        <section class="card">
+
+            <h2>Group Information</h2>
+
+            <div class="info-row">
+                <span>Group Code</span>
+                <strong id="checkout-group-code">Loading...</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Shopping Platform</span>
+                <strong id="checkout-platform">Loading...</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Group Status</span>
+                <strong id="checkout-group-status">Loading...</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Group Members</span>
+                <strong id="checkout-member-count">0</strong>
+            </div>
+
+        </section>
+
+
+        <!-- GROUP PRODUCTS -->
+
+        <section class="card">
+
+            <h2>Group Products</h2>
+
+            <div id="checkout-products">
+
+                <p>Loading group products...</p>
+
+            </div>
+
+            <div class="total">
+                Verified Product Subtotal:
+                <span class="highlight" id="checkout-subtotal">
+                    ₹0.00
+                </span>
+            </div>
+
+            <p id="checkout-verification-status" class="message"></p>
+
+        </section>
+
+
+        <!-- MEMBER CONTRIBUTIONS -->
+
+        <section class="card">
+
+            <h2>Member Contributions</h2>
+
+            <div id="checkout-contributions">
+
+                <p>Loading contributions...</p>
+
+            </div>
+
+            <p class="notice">
+                Additional charges such as delivery fees, handling fees,
+                platform fees and taxes will be divided equally among
+                members whose products are included in the final cart.
+            </p>
+
+        </section>
+
+
+        <!-- EXTERNAL SHOPPING -->
+
+        <section class="card">
+
+            <h2>External Shopping</h2>
+
+            <p class="notice">
+                The organiser must open the selected shopping platform,
+                add the verified group products to its actual cart,
+                and complete the checkout calculation.
+            </p>
+
+            <button id="open-checkout-platform-btn"
+                onclick="openCheckoutPlatform()">
+                Open Shopping Platform
+            </button>
+
+        </section>
+
+
+        <!-- ACTUAL EXTERNAL BILL -->
+
+        <section class="card" id="external-bill-section">
+
+            <h2>Confirm Actual External Bill</h2>
+
+            <p class="notice">
+                Only the group organiser can confirm the final amount
+                shown by the external shopping platform.
+            </p>
+
+            <form id="external-bill-form">
+
+                <div class="form-group">
+
+                    <label for="actual-external-bill">
+                        Actual Final Bill Amount (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="actual-external-bill"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter actual checkout amount"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" id="confirm-bill-btn">
+                    Confirm External Bill
+                </button>
+
+            </form>
+
+            <p id="bill-message" class="message"></p>
+
+        </section>
+
+
+        <!-- UPI SETUP -->
+
+        <section class="card" id="upi-setup-section">
+
+            <h2>Organiser Payment Setup</h2>
+
+            <p class="notice">
+                The organiser must upload a UPI QR code and configure
+                the UPI ID before members can submit payments.
+            </p>
+
+
+            <!-- QR UPLOAD -->
+
+            <form id="qr-upload-form">
+
+                <div class="form-group">
+
+                    <label for="upi-qr">
+                        Upload UPI QR Code
+                    </label>
+
+                    <input
+                        type="file"
+                        id="upi-qr"
+                        accept="image/*"
+                        required
+                    >
+
+                    <img id="qr-preview" alt="UPI QR Preview">
+
+                </div>
+
+                <button type="submit" id="upload-qr-btn">
+                    Upload QR Code
+                </button>
+
+            </form>
+
+            <p id="qr-message" class="message"></p>
+
+
+            <hr style="border-color:#333; margin:25px 0;">
+
+
+            <!-- UPI DETAILS -->
+
+            <form id="upi-details-form">
+
+                <div class="form-group">
+
+                    <label for="group-upi-id">
+                        UPI ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="group-upi-id"
+                        placeholder="example@upi"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="account-holder">
+                        Account Holder Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="account-holder"
+                        placeholder="Enter account holder name"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" id="save-upi-btn">
+                    Save Group UPI Details
+                </button>
+
+            </form>
+
+            <p id="upi-message" class="message"></p>
+
+        </section>
+
+
+        <!-- START PAYMENT ROUND -->
+
+        <section class="card" id="start-payment-section">
+
+            <h2>Start Group Payment Round</h2>
+
+            <p class="notice">
+                Once the actual external bill and UPI details are confirmed,
+                the organiser can start the 5-minute payment round.
+            </p>
+
+            <button id="start-payment-btn" onclick="startPaymentRound()">
+                Start 5-Minute Payment Round
+            </button>
+
+            <div id="payment-round-result" class="message"></div>
+
+        </section>
+
+
+        <!-- MEMBER PAYMENT INFORMATION -->
+
+        <section class="card" id="member-payment-section">
+
+            <h2>Payment Information</h2>
+
+            <div id="member-payment-details">
+
+                <p>
+                    Payment information will appear here when the
+                    organiser enables group payments.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="api.js"></script>
+    <script src="checkout.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HostelMart | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <h2>Hostel<span>Mart</span></h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="orders.html">My Orders</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+        </nav>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <main class="dashboard">
+
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-text">WELCOME BACK!</p>
+
+                <h1>Hello, <span id="user-name">User</span> 👋</h1>
+
+                <p>Manage your HostelMart account and orders.</p>
+            </div>
+
+            <div class="profile-avatar" id="profile-avatar">
+                U
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE CARD -->
+        <section class="profile-card">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-details">
+
+                <div>
+                    <label>Full Name</label>
+                    <p id="profile-name">Loading...</p>
+                </div>
+
+                <div>
+                    <label>Email Address</label>
+                    <p id="profile-email">Loading...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <h2>Order Overview</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <p id="total-orders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Orders</h3>
+                    <p id="active-orders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Delivered</h3>
+                    <p id="completed-orders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Cancelled</h3>
+                    <p id="cancelled-orders">0</p>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- MY GROUPS -->
+        <section class="my-groups">
+
+            <h2>My Groups</h2>
+
+            <div id="groups-container" class="groups-grid">
+
+                <p>Loading your groups...</p>
+
+            </div>
+
+        </section>
+
+        <!-- DISCOVER LIVE GROUPS -->
+        <section class="live-groups-section">
+
+            <h2>Discover Live Groups</h2>
+
+            <p>Join an existing group and shop together with other students.</p>
+
+            <div id="live-groups-container" class="groups-grid">
+
+                <p>Loading available groups...</p>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="notifications-section">
+            <h2>Notifications</h2>
+            <div id="notifications-container">
+                <p>Loading notifications...</p>
+            </div>
+        </section>
+
+        <!-- QUICK LINKS -->
+
+        <section class="quick-links">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-grid">
+
+                <a href="index.html" class="action-card">
+                    <h3>🛍️ Start Shopping</h3>
+                    <p>Explore hostel essentials.</p>
+                </a>
+
+                <a href="orders.html" class="action-card">
+                    <h3>📦 My Orders</h3>
+                    <p>Track and manage orders.</p>
+                </a>
+
+                <a href="index.html#group" class="action-card">
+                    <h3>👥 Group Buying</h3>
+                    <p>Create or join a group.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGOUT -->
+        <button class="logout-btn" onclick="logoutDashboard()">
+            Logout
+        </button>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 HostelMart. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

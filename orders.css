@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #191919;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 span {
+    color: #ff3333;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff3333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.order-card {
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.order-header h3 {
+    color: #ff4444;
+}
+
+.status {
+    color: #4cff91;
+    font-weight: bold;
+}
+
+.order-info {
+    color: #bbb;
+    line-height: 2;
+}
+
+.order-members {
+    margin-top: 20px;
+}
+
+.order-members h4 {
+    margin-bottom: 12px;
+}
+
+.member-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.order-total {
+    text-align: right;
+    color: #ff4444;
+    font-size: 23px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.empty-orders {
+    text-align: center;
+    padding: 50px 20px;
+    background: #1c1c1c;
+    border-radius: 10px;
+    color: #aaa;
+}
+
+.empty-orders a {
+    display: inline-block;
+    margin-top: 20px;
+    background: #ff3333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    main {
+        margin: 25px auto;
+    }
+
+    .order-card {
+        padding: 18px;
+    }
+}
+.tracking-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #202020;
+    border-radius: 10px;
+}
+
+.tracking-section h4 {
+    margin-bottom: 25px;
+    color: white;
+}
+
+.tracking-timeline {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.tracking-step {
+    flex: 1;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+.tracking-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #444;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+    font-weight: bold;
+}
+
+.tracking-step.completed .tracking-dot {
+    background: #ff3333;
+}
+
+.tracking-step.completed {
+    color: white;
+}
+
+.tracking-btn {
+    background: #ff3333;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tracking-btn:hover {
+    background: #cc2222;
+}
+
+.tracking-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+@media(max-width: 600px) {
+    .tracking-timeline {
+        gap: 3px;
+    }
+
+    .tracking-step {
+        font-size: 9px;
+    }
+
+    .tracking-dot {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+    }
+}
+
+.receipt-btn {
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #ff3333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.receipt-btn:hover {
+    background: #cc2222;
+}
+.cancel-btn {
+    margin: 18px 10px 0;
+    padding: 12px 22px;
+    background: #333;
+    color: white;
+    border: 1px solid #ff3333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn:hover {
+    background: #ff3333;
+}
+
+.cancelled-message {
+    color: #ff4444;
+    font-weight: bold;
+    padding: 15px 0;
+}

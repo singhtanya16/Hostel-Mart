@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #1a1a1a;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e63946;
+}
+
+header h1 {
+    color: #e63946;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+header a:hover {
+    color: #e63946;
+}
+
+.group-container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+section {
+    background: #1c1c1c;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+h2, h3 {
+    margin-bottom: 18px;
+}
+
+.group-header {
+    border-left: 4px solid #e63946;
+}
+
+#group-code {
+    color: #e63946;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.member-card,
+.cart-item {
+    background: #292929;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.member-card p,
+.cart-item p {
+    margin: 6px 0;
+}
+
+.platform-button {
+    display: inline-block;
+    background: #e63946;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.platform-button:hover {
+    background: #c1121f;
+}
+
+@media (max-width: 600px) {
+    .group-container {
+        width: 92%;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+}
+/* ORGANISER PAYMENT SECTION */
+
+#payment-container {
+    margin-top: 35px;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+.organiser-payment-card {
+    max-width: 480px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #171717;
+    border: 1px solid #383838;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.organiser-payment-card h3 {
+    color: #ff3b3b;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.organiser-payment-card p {
+    color: #e5e5e5;
+    font-size: 15px;
+    margin: 16px 0;
+    line-height: 1.6;
+}
+
+.organiser-payment-card strong {
+    color: #ffffff;
+}
+
+#organiser-upi-id {
+    color: #ff5555;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+#copy-upi-btn {
+    margin-top: 12px;
+    padding: 11px 22px;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#copy-upi-btn:hover {
+    background: #ff1f35;
+    transform: translateY(-2px);
+}
+
+.organiser-payment-card h4 {
+    color: white;
+    font-size: 17px;
+    margin-top: 30px;
+    margin-bottom: 18px;
+}
+organiser-payment-card img {
+display: block;
+width: 220px;
+height: 220px;
+object-fit: contain;
+margin: 0 auto;
+padding: 12px;
+background: white;
+border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+.organiser-payment-card {
+margin: 20px 10px;
+padding: 22px 15px;
+}
+
+.organiser-payment-card img {
+    width: 190px;
+    height: 190px;
+}
+
+}

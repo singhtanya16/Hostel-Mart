@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Group Details | HostelMart</title>
+
+    <link rel="stylesheet" href="group.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>HostelMart</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="group-container">
+
+        <section class="group-header">
+            <h2>Group Details</h2>
+            <p id="group-code">Loading group...</p>
+        </section>
+
+        <section class="group-summary">
+            <h3>Group Summary</h3>
+
+            <div id="group-summary-container">
+                <p>Loading summary...</p>
+            </div>
+        </section>
+
+        <section class="members-section">
+            <h3>Group Members</h3>
+
+            <div id="members-container">
+                <p>Loading members...</p>
+            </div>
+        </section>
+
+        <!-- ADD PRODUCT LINKS -->
+        <section class="add-product-section">
+
+            <h3>Add Products to Group</h3>
+
+            <p>Paste product links from your selected shopping platform.</p>
+
+            <div class="product-link-form">
+
+                <input type="url" id="product-url" placeholder="Paste product URL here" required>
+
+                <input type="number" id="product-quantity" value="1" min="1" placeholder="Quantity" required>
+
+                <button type="button" id="add-product-btn">
+                    + Add Product
+                </button>
+
+            </div>
+
+            <p id="product-message"></p>
+
+        </section>
+
+
+        <section class="cart-section">
+            <h3>Shared Shopping Cart</h3>
+
+            <div id="cart-container">
+                <p>Loading shopping cart...</p>
+            </div>
+        </section>
+
+        <section class="platform-section">
+            <h3>Selected Shopping Platform</h3>
+
+            <div id="platform-container">
+                <p>Loading platform...</p>
+            </div>
+            <div id="payment-container"></div>
+            <!-- ORGANISER PAYMENT REVIEW -->
+<section class="payment-review-section">
+
+    <h3>Submitted Member Payments</h3>
+
+    <p>Review transaction references submitted by group members.</p>
+
+    <div id="payment-review-container">
+        <p>Loading submitted payments...</p>
+    </div>
+
+</section>
+        </section>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="group.js"></script>
+
+</body>
+
+</html>
