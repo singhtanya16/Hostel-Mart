@@ -8,8 +8,11 @@ console.log("QR UPLOAD DIRECTORY:", uploadDir);
 console.log("QR UPLOAD DIRECTORY EXISTS:", fs.existsSync(uploadDir));
 
 
-if (!fs.existsSync(uploadDir)) {
+try {
     fs.mkdirSync(uploadDir, { recursive: true });
+    console.log("QR DIRECTORY CREATED:", fs.existsSync(uploadDir));
+} catch (error) {
+    console.error("QR DIRECTORY CREATION FAILED:", error);
 }
 
 // STORAGE CONFIGURATION
