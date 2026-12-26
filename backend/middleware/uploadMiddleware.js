@@ -4,6 +4,10 @@ const fs = require("fs");
 
 const uploadDir = path.join(__dirname, "../uploads");
 
+console.log("QR UPLOAD DIRECTORY:", uploadDir);
+console.log("QR UPLOAD DIRECTORY EXISTS:", fs.existsSync(uploadDir));
+
+
 if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
 }
