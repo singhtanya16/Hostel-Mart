@@ -30,6 +30,7 @@ app.use(express.json());
 // SERVE UPLOADED IMAGES
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
+
 // ===============================
 // ROUTES
 // ===============================
@@ -42,6 +43,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/platforms", platformRoutes);
+
 // ===============================
 // MONGODB CONNECTION
 // ===============================
