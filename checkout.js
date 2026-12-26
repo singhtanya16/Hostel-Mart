@@ -895,28 +895,16 @@ document.getElementById(
         "account-holder"
     ).value.trim();
 
-    if (!upiId || !accountHolderName) {
+    if (!upiId && !currentGroup.qrCode) {
 
-        showMessage(
-            "upi-message",
-            "Enter both UPI ID and account holder name."
-        );
+    showMessage(
+        "upi-message",
+        "Please enter a UPI ID or upload a QR code."
+    );
 
-        return;
+    return;
 
-    }
-
-    if (!currentGroup.qrCode) {
-
-        showMessage(
-            "upi-message",
-            "Upload the UPI QR code before saving UPI details."
-        );
-
-        return;
-
-    }
-
+}
     const button = document.getElementById("save-upi-btn");
 
     button.disabled = true;
