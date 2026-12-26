@@ -80,7 +80,20 @@ router.get("/:orderId/details", protect, getOrganiserUpiDetails);
 router.post(
     "/upload-qr",
     protect,
-    upload.single("qrCode"),
+    (req, res, next) => {
+        upload.single("qrCode")(req, res, (err) => {
+            if (err) {
+                console.error("MULTER QR UPLOAD ERROR:", err);
+
+                return res.status(400).json({
+                    success: false,
+                    message: err.message || "QR upload failed."
+                });
+            }
+
+            next();
+        });
+    },
     uploadUpiQr
 );
 
