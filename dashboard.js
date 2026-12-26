@@ -102,9 +102,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const platform = group.selectedPlatform;
                 const createdById = group.createdBy?._id || group.createdBy;
-const currentUserId = user.id || user._id;
+                const currentUserId = user.id || user._id;
 
-const isOrganiser = String(createdById) === String(currentUserId);
+                const isOrganiser = String(createdById) === String(currentUserId);
 
                 const card = document.createElement("div");
 
@@ -140,12 +140,11 @@ ${isOrganiser ? `
 
             <label>UPI ID</label>
             <input
-                type="text"
-                name="upiId"
-                placeholder="example@upi"
-                value="${group.upiId || ""}"
-                required
-            >
+    type="text"
+    name="upiId"
+    placeholder="example@upi"
+    value="${group.upiId || ""}"
+>
 
             <label>Account Holder Name</label>
             <input
@@ -153,7 +152,6 @@ ${isOrganiser ? `
                 name="accountHolderName"
                 placeholder="Enter account holder name"
                 value="${group.accountHolderName || ""}"
-                required
             >
 
             <label>Upload UPI QR Code</label>
@@ -180,8 +178,7 @@ ${isOrganiser ? `
         </form>
 
     </div>
-` : ""}
-                
+` : ""}    
             `;
                 // VIEW GROUP DETAILS BUTTON
                 // SAVE ORGANISER UPI DETAILS
