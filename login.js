@@ -18,7 +18,7 @@ const switchLabel = document.getElementById("switch-label");
 const togglePassword = document.getElementById("toggle-password");
 const errorMessage = document.getElementById("error-message");
 
-const API_URL = `${API_BASE_URL}/auth`;
+const API_URL = `${window.API_BASE_URL}/auth`;
 
 let isSignup = false;
 

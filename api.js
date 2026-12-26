@@ -1,3 +1,6 @@
+window.API_BASE_URL = "https://hostelmart-backend-7eaw.onrender.com/api";
+window.API_ORIGIN = window.API_BASE_URL.replace(/\/api\/?$/, "");
+
 // Reusable API request function
 async function apiRequest(endpoint, options = {}) {
 
