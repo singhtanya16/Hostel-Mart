@@ -7,7 +7,12 @@ cloudinary.config({
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
-
+console.log("CLOUDINARY CONFIG CHECK:", {
+    cloudNameLoaded: Boolean(process.env.CLOUDINARY_CLOUD_NAME),
+    apiKeyLoaded: Boolean(process.env.CLOUDINARY_API_KEY),
+    apiKeyLength: process.env.CLOUDINARY_API_KEY?.length,
+    apiSecretLoaded: Boolean(process.env.CLOUDINARY_API_SECRET)
+});
 const storage = new CloudinaryStorage({
     cloudinary,
     params: {
