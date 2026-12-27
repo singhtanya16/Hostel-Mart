@@ -604,15 +604,28 @@ const previousPayments = await Payment.find({
 const submitGroupPayment = async (req, res) => {
     try {
         const { groupCode } = req.params;
-        const { upiTransactionRef } = req.body;
+        const { upiTransactionRef } = req.body || {};
 
-        if (
-            !upiTransactionRef ||
-            !upiTransactionRef.trim() ||
-            upiTransactionRef.trim().length > 100
-        ) {
+        const transactionRef = 
+            typeof upiTransactionRef === "string"
+                ? upiTransactionRef.trim()
+                : "";
+
+        const paymentScreenshot = req.file
+            ? req.file.path
+            : null;
+
+        // REQUIRE AT LEAST ONE PAYMENT PROOF
+        if (!transactionRef && !paymentScreenshot) {
             return res.status(400).json({
-                message: "Please enter a valid transaction reference."
+                message: "Please provide a transaction reference or payment screenshot."
+            });
+        }
+
+        // VALIDATE TRANSACTION REFERENCE IF PROVIDED
+        if (transactionRef.length > 100) {
+            return res.status(400).json({
+                message: "Transaction reference cannot exceed 100 characters."
             });
         }
 
@@ -627,19 +640,20 @@ const submitGroupPayment = async (req, res) => {
         }
 
         if (group.status !== "Payment") {
-    return res.status(400).json({
-        message: "This group is not in an active payment cycle."
-    });
-}
+            return res.status(400).json({
+                message: "This group is not in an active payment cycle."
+            });
+        }
 
-if (
-    !group.paymentsEnabled ||
-    (!group.upiId && !group.qrCode)
-) {
-    return res.status(400).json({
-        message: "Group payments are not enabled yet."
-    });
-}
+        if (
+            !group.paymentsEnabled ||
+            (!group.upiId && !group.qrCode)
+        ) {
+            return res.status(400).json({
+                message: "Group payments are not enabled yet."
+            });
+        }
+
         const member = group.members.find(
             m => m.userId.toString() === req.user.id
         );
@@ -693,8 +707,12 @@ if (
             });
         }
 
-        payment.upiTransactionRef =
-            upiTransactionRef.trim();
+        // SAVE PAYMENT PROOFS
+        payment.upiTransactionRef = transactionRef || null;
+
+        if (paymentScreenshot) {
+            payment.paymentScreenshot = paymentScreenshot;
+        }
 
         payment.status = "Submitted";
 
@@ -702,13 +720,12 @@ if (
 
         res.status(200).json({
             success: true,
-            message: "Payment reference submitted successfully!",
+            message: "Payment proof submitted successfully!",
             payment: {
                 amount: payment.amount,
-                paymentRoundNumber:
-                    payment.paymentRoundNumber,
-                upiTransactionRef:
-                    payment.upiTransactionRef,
+                paymentRoundNumber: payment.paymentRoundNumber,
+                upiTransactionRef: payment.upiTransactionRef,
+                paymentScreenshot: payment.paymentScreenshot,
                 status: payment.status
             }
         });
@@ -717,12 +734,12 @@ if (
         console.error("Submit Group Payment Error:", error);
 
         res.status(500).json({
-            message: "Failed to submit payment reference.",
+            message: "Failed to submit payment proof.",
             error: error.message
         });
     }
 };
-
+    
 
 // GET ALL GROUP PAYMENTS (ORGANISER ONLY)
 const getGroupPayments = async (req, res) => {

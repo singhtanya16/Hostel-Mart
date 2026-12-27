@@ -11,12 +11,14 @@
     "axios": "^1.22.0",
     "bcryptjs": "^3.0.0",
     "cheerio": "^1.2.0",
+    "cloudinary": "^1.41.4",
     "cors": "^2.8.5",
     "dotenv": "^16.0.0",
     "express": "^5.0.0",
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^8.0.0",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.0"

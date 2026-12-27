@@ -3,6 +3,7 @@ const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
 const upload = require("../middleware/uploadMiddleware");
+const { uploadPaymentScreenshot } = require("../config/cloudinary");
 
 const {
     updateUpiDetails,
@@ -35,10 +36,28 @@ router.post(
     startPaymentRound
 );
 
-// SUBMIT MEMBER PAYMENT
+// SUBMIT MEMBER PAYMENT WITH OPTIONAL SCREENSHOT
 router.post(
     "/group/:groupCode/submit",
     protect,
+    (req, res, next) => {
+        uploadPaymentScreenshot.single("paymentScreenshot")(
+            req,
+            res,
+            (err) => {
+                if (err) {
+                    console.error("PAYMENT SCREENSHOT UPLOAD ERROR:", err);
+
+                    return res.status(400).json({
+                        success: false,
+                        message: err.message || "Screenshot upload failed."
+                    });
+                }
+
+                next();
+            }
+        );
+    },
     submitGroupPayment
 );
 

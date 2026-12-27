@@ -24,11 +24,11 @@ const paymentSchema = new mongoose.Schema({
         ref: "User",
         required: true
     },
-paymentRoundNumber: {
-    type: Number,
-    required: true,
-    min: 1
-},
+    paymentRoundNumber: {
+        type: Number,
+        required: true,
+        min: 1
+    },
     amount: {
         type: Number,
         required: true,
@@ -51,6 +51,11 @@ paymentRoundNumber: {
         type: String,
         default: null,
         trim: true
+    },
+
+    paymentScreenshot: {
+        type: String,
+        default: null
     },
 
     status: {
