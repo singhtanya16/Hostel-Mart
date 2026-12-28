@@ -94,7 +94,7 @@ git clone https://github.com/singhtanya16/Hostel-Mart.git
 ### 2. Navigate to the Project
 
 ```bash
-cd HOSTEL_MART
+cd Hostel-Mart
 ```
 
 ### 3. Install Backend Dependencies
