@@ -123,11 +123,23 @@ Copy-Item .env.example .env
 
 Open `.env` and configure the following variables:
 
+
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secure_jwt_secret
 TEST_ORGANISER_PASSWORD=your_test_password
+
+FRONTEND_URL=your_frontend_url
+
+EMAIL_USER=your_gmail_address
+GMAIL_CLIENT_ID=your_gmail_client_id
+GMAIL_CLIENT_SECRET=your_gmail_client_secret
+GMAIL_REFRESH_TOKEN=your_gmail_refresh_token
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
 Replace the placeholder values with your own configuration.
@@ -233,6 +245,10 @@ HOSTEL_MART/
 - Password hashing using bcryptjs.
 - JWT-based authentication.
 - Protected backend routes.
+- Email verification during registration.
+- Secure password reset using time-limited tokens.
+- Role-based access control for group organisers and members.
+- Payment verification and authorization checks.
 - Environment variables for sensitive configuration.
 - Git ignore rules for credentials and uploaded files.
 
@@ -241,11 +257,10 @@ HOSTEL_MART/
 ## 🚀 Future Improvements
 
 - Real-time group updates.
-- Automated order tracking.
+- External order tracking integration.
 - Enhanced product extraction across shopping platforms.
 - Improved mobile responsiveness.
 - Payment gateway integration.
-
 ---
 
 ## 👩‍💻 Developer

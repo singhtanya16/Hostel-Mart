@@ -42,7 +42,7 @@ body {
     margin-bottom: 25px;
 }
 
-.login-left h2 br + span {
+.login-left h2 br+span {
     color: #ff3333;
 }
 
@@ -215,4 +215,29 @@ body {
         padding: 50px 25px;
     }
 
+}
+
+/* LOGIN FOOTER LINKS */
+
+.login-footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#forgot-password-link {
+    color: #e53935;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+#forgot-password-link:hover {
+    text-decoration: underline;
+}
+
+.login-footer-links .back-home {
+    margin-top: 0;
 }
