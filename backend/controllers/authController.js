@@ -187,6 +187,174 @@ const verifyEmail = async (req, res) => {
     }
 };
 
+// ================= FORGOT PASSWORD =================
+
+const forgotPassword = async (req, res) => {
+    try {
+
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({
+                success: false,
+                message: "Email address is required."
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
+        const user = await User.findOne({
+            email: normalizedEmail,
+            isEmailVerified: { $ne: false }
+        });
+
+        // GENERIC RESPONSE TO PROTECT ACCOUNT PRIVACY
+        const successMessage =
+            "If an eligible account exists, a password reset link will be sent to your email.";
+
+        if (!user) {
+            return res.status(200).json({
+                success: true,
+                message: successMessage
+            });
+        }
+
+        // GENERATE RESET TOKEN
+        const resetToken = crypto.randomBytes(32).toString("hex");
+
+        const hashedResetToken = crypto
+            .createHash("sha256")
+            .update(resetToken)
+            .digest("hex");
+
+        user.passwordResetToken = hashedResetToken;
+
+        // TOKEN EXPIRES AFTER 1 HOUR
+        user.passwordResetExpires = Date.now() + 60 * 60 * 1000;
+
+        await user.save();
+
+        // CREATE RESET LINK
+        const resetLink =
+            `${process.env.FRONTEND_URL}/reset-password.html?token=${resetToken}`;
+
+        // SEND RESET EMAIL
+        await sendEmail({
+
+            to: normalizedEmail,
+
+            subject: "Reset Your HostelMart Password",
+
+            html: `
+                <div style="font-family: Arial; padding: 20px;">
+                    <h2>Password Reset Request</h2>
+
+                    <p>Hello ${user.name},</p>
+
+                    <p>We received a request to reset your HostelMart password.</p>
+
+                    <a href="${resetLink}"
+                       style="
+                           display: inline-block;
+                           padding: 12px 20px;
+                           background: #dc2626;
+                           color: white;
+                           text-decoration: none;
+                           border-radius: 5px;
+                       ">
+                        Reset Password
+                    </a>
+
+                    <p>This link expires in 1 hour.</p>
+
+                    <p>If you did not request this, ignore this email.</p>
+                </div>
+            `
+
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: successMessage
+        });
+
+    } catch (error) {
+
+        console.error("Forgot Password Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to process password reset request."
+        });
+
+    }
+};
+
+// ================= RESET PASSWORD =================
+
+const resetPassword = async (req, res) => {
+    try {
+
+        const { token, password } = req.body;
+
+        if (!token || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Token and new password are required."
+            });
+        }
+
+        if (password.length < 6) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must contain at least 6 characters."
+            });
+        }
+
+        // HASH RECEIVED TOKEN
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        // FIND USER WITH VALID RESET TOKEN
+        const user = await User.findOne({
+            passwordResetToken: hashedToken,
+            passwordResetExpires: { $gt: Date.now() }
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: "Password reset link is invalid or expired."
+            });
+        }
+
+        // HASH NEW PASSWORD
+        user.password = await bcrypt.hash(password, 10);
+
+        // INVALIDATE RESET TOKEN
+        user.passwordResetToken = null;
+        user.passwordResetExpires = null;
+
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Password reset successful. You can now login."
+        });
+
+    } catch (error) {
+
+        console.error("Reset Password Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to reset password."
+        });
+
+    }
+};
 
 // ================= LOGIN USER =================
 
@@ -272,5 +440,7 @@ const loginUser = async (req, res) => {
 module.exports = {
     registerUser,
     loginUser,
-    verifyEmail
+    verifyEmail,
+    forgotPassword,
+    resetPassword
 };
