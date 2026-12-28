@@ -25,6 +25,32 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    // EMAIL VERIFICATION
+    isEmailVerified: {
+        type: Boolean,
+        default: true
+    },
+
+    emailVerificationToken: {
+        type: String,
+        default: null
+    },
+
+    emailVerificationExpires: {
+        type: Date,
+        default: null
+    },
+
+    // PASSWORD RESET
+    passwordResetToken: {
+        type: String,
+        default: null
+    },
+
+    passwordResetExpires: {
+        type: Date,
+        default: null
+    },
 
     role: {
         type: String,

@@ -158,11 +158,13 @@ authForm.addEventListener("submit", async function (event) {
 
         if (isSignup) {
 
-            alert("Account created successfully! Please login.");
+            alert(
+                "Account created successfully! Please check your email and click the verification link before logging in."
+            );
+
+            authForm.reset();
 
             switchBtn.click();
-
-            emailInput.value = email;
 
         }
 

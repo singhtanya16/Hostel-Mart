@@ -1,6 +1,8 @@
 const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const { sendEmail } = require("../config/email");
 
 // ================= REGISTER USER =================
 
@@ -44,16 +46,64 @@ const registerUser = async (req, res) => {
         // HASH PASSWORD
         const hashedPassword = await bcrypt.hash(password, 10);
 
+
+        // GENERATE EMAIL VERIFICATION TOKEN
+        const verificationToken = crypto.randomBytes(32).toString("hex");
+
+        const hashedVerificationToken = crypto
+            .createHash("sha256")
+            .update(verificationToken)
+            .digest("hex");
+
         // CREATE USER
         const user = await User.create({
 
             name: name.trim(),
             college: college.trim(),
             email: normalizedEmail,
-            password: hashedPassword
+            password: hashedPassword,
+
+            isEmailVerified: false,
+
+            emailVerificationToken: hashedVerificationToken,
+
+            emailVerificationExpires: Date.now() + 24 * 60 * 60 * 1000
 
         });
+        // SEND EMAIL VERIFICATION LINK
+        const verificationLink =
+            `${process.env.FRONTEND_URL}/verify-email.html?token=${verificationToken}`;
 
+        await sendEmail({
+            to: normalizedEmail,
+            subject: "Verify Your HostelMart Account",
+
+            html: `
+        <div style="font-family: Arial; padding: 20px;">
+            <h2>Welcome to HostelMart!</h2>
+
+            <p>Hello ${name.trim()},</p>
+
+            <p>Please verify your email address to activate your account.</p>
+
+            <a href="${verificationLink}"
+               style="
+                   display: inline-block;
+                   padding: 12px 20px;
+                   background: #dc2626;
+                   color: white;
+                   text-decoration: none;
+                   border-radius: 5px;
+               ">
+                Verify Email
+            </a>
+
+            <p>This link expires in 24 hours.</p>
+
+            <p>If you did not create this account, ignore this email.</p>
+        </div>
+    `
+        });
         res.status(201).json({
 
             success: true,
@@ -75,6 +125,63 @@ const registerUser = async (req, res) => {
         res.status(500).json({
             message: "Registration failed.",
             error: error.message
+        });
+
+    }
+};
+
+// ================= VERIFY EMAIL =================
+
+const verifyEmail = async (req, res) => {
+    try {
+
+        const { token } = req.query;
+
+        if (!token) {
+            return res.status(400).json({
+                success: false,
+                message: "Verification token is required."
+            });
+        }
+
+        // HASH RECEIVED TOKEN
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+
+        // FIND USER
+        const user = await User.findOne({
+            emailVerificationToken: hashedToken,
+            emailVerificationExpires: { $gt: Date.now() }
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: "Verification link is invalid or expired."
+            });
+        }
+
+        // VERIFY EMAIL
+        user.isEmailVerified = true;
+        user.emailVerificationToken = null;
+        user.emailVerificationExpires = null;
+
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Email verified successfully. You can now login."
+        });
+
+    } catch (error) {
+
+        console.error("Email Verification Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Email verification failed."
         });
 
     }
@@ -116,7 +223,13 @@ const loginUser = async (req, res) => {
                 message: "Invalid email or password."
             });
         }
-
+        // REQUIRE EMAIL VERIFICATION
+        if (user.isEmailVerified === false) {
+            return res.status(403).json({
+                success: false,
+                message: "Please verify your email before logging in. Check your inbox."
+            });
+        }
         // GENERATE JWT
         const token = jwt.sign(
             { id: user._id },
@@ -158,5 +271,6 @@ const loginUser = async (req, res) => {
 
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    verifyEmail
 };
