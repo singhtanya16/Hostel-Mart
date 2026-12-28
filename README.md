@@ -31,6 +31,8 @@ The platform simplifies group purchasing by allowing multiple students to combin
 ## ✨ Key Features
 
 - **User Authentication:** Secure signup and login using JWT authentication.
+- **Email Verification:** Verify email addresses during user registration.
+- **Password Recovery:** Reset forgotten passwords securely through email.
 - **Create Shopping Groups:** Create groups with unique group codes.
 - **Join Shopping Groups:** Join existing groups using group codes.
 - **Platform Selection:** Select shopping platforms such as Blinkit, Zepto and Swiggy Instamart.
