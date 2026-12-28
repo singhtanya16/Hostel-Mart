@@ -88,7 +88,7 @@ Follow these steps to run Hostel Mart locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/singhtanya16/HOSTEL_MART.git
+git clone https://github.com/singhtanya16/Hostel-Mart.git
 ```
 
 ### 2. Navigate to the Project
