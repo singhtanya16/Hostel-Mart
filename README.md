@@ -6,6 +6,11 @@
 <h1 align="center">🛒 HOSTEL MART</h1>
 
 <h3 align="center">Smart Group Shopping Platform for Hostel Students</h3>
+<p align="center">
+  <a href="https://singhtanya16.github.io/Hostel-Mart/">🌐 Live Website</a>
+  &nbsp;|&nbsp;
+  <a href="https://github.com/singhtanya16/Hostel-Mart">📂 GitHub Repository</a>
+</p>
 
 <p align="center">
   Shop Together. Save Together.
