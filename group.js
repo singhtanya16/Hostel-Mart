@@ -126,6 +126,7 @@ async function loadOrganiserPaymentDetails() {
     }
 
 }
+
 // ================= LOAD ORGANISER PAYMENT REVIEWS =================
 
 async function loadPaymentReviews() {
@@ -184,11 +185,42 @@ async function loadPaymentReviews() {
                 </p>
 
                 <p>
-                    Transaction Reference:
-                    ${payment.upiTransactionRef || "Not provided"}
-                </p>
+    Transaction Reference:
+    ${payment.upiTransactionRef || "Not provided"}
+</p>
 
-                <p>Status: ${payment.status}</p>
+${
+    payment.paymentScreenshot
+        ? `
+            <div class="payment-screenshot">
+                <p><strong>Payment Screenshot:</strong></p>
+
+                <a
+                    href="${payment.paymentScreenshot}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="${payment.paymentScreenshot}"
+                        alt="Member payment screenshot"
+                        style="
+                            width: 180px;
+                            max-height: 250px;
+                            object-fit: contain;
+                            border: 1px solid #ccc;
+                            border-radius: 8px;
+                            cursor: pointer;
+                        "
+                    >
+                </a>
+
+                <p>Click image to view full size.</p>
+            </div>
+        `
+        : "<p>Payment screenshot: Not provided</p>"
+}
+
+<p>Status: ${payment.status}</p>
 
                 <button class="verify-payment-btn">
                     Verify Payment

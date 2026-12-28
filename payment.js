@@ -8,7 +8,11 @@ let loggedInUser = JSON.parse(
     localStorage.getItem("hostelLoggedInUser") || "{}"
 );
 
-const groupCode = localStorage.getItem("activeGroupCode");
+const paymentParams = new URLSearchParams(window.location.search);
+
+const groupCode =
+    paymentParams.get("groupCode") ||
+    localStorage.getItem("activeGroupCode");
 
 const userId = String(
     loggedInUser._id ||
@@ -364,16 +368,15 @@ async function loadOrganiserDetails() {
                 ${escapeHTML(data.accountHolderName || "Not configured")}
             </p>
 
-            ${
-                qrUrl
-                    ? `
+            ${qrUrl
+                ? `
                         <img
                             src="${escapeHTML(qrUrl)}"
                             alt="Organiser UPI QR Code"
                             style="max-width:220px; display:block; margin-top:15px;"
                         >
                     `
-                    : "<p>UPI QR code is not available.</p>"
+                : "<p>UPI QR code is not available.</p>"
             }
 
         `;
@@ -440,15 +443,14 @@ async function loadMyContribution() {
                 ${Number(currentPayment.roundNumber || currentGroup.paymentRoundNumber)}
             </p>
 
-            ${
-                currentPayment.upiTransactionRef
-                    ? `
+            ${currentPayment.upiTransactionRef
+                ? `
                         <p>
                             <strong>Transaction Reference:</strong>
                             ${escapeHTML(currentPayment.upiTransactionRef)}
                         </p>
                     `
-                    : ""
+                : ""
             }
 
         `;
@@ -484,15 +486,43 @@ document.getElementById(
         "transactionReference"
     ).value.trim();
 
-    if (!reference) {
+    const screenshotInput = document.getElementById(
+        "paymentScreenshot"
+    );
+
+    const screenshot = screenshotInput.files[0];
+
+    // REQUIRE AT LEAST ONE PAYMENT PROOF
+    if (!reference && !screenshot) {
 
         showMessage(
             "payment-message",
-            "Enter your UPI transaction reference."
+            "Enter your UPI transaction reference or upload a payment screenshot."
         );
 
         return;
+    }
 
+    // VALIDATE REFERENCE
+    if (reference.length > 100) {
+
+        showMessage(
+            "payment-message",
+            "Transaction reference cannot exceed 100 characters."
+        );
+
+        return;
+    }
+
+    // VALIDATE SCREENSHOT SIZE
+    if (screenshot && screenshot.size > 5 * 1024 * 1024) {
+
+        showMessage(
+            "payment-message",
+            "Screenshot must be smaller than 5 MB."
+        );
+
+        return;
     }
 
     const button = this.querySelector("button");
@@ -501,19 +531,27 @@ document.getElementById(
 
     try {
 
+        const formData = new FormData();
+
+        if (reference) {
+            formData.append("upiTransactionRef", reference);
+        }
+
+        if (screenshot) {
+            formData.append("paymentScreenshot", screenshot);
+        }
+
         const data = await apiRequest(
             `/payments/group/${encodeURIComponent(groupCode)}/submit`,
             {
                 method: "POST",
-                body: JSON.stringify({
-                    upiTransactionRef: reference
-                })
+                body: formData
             }
         );
 
         showMessage(
             "payment-message",
-            data.message || "Payment reference submitted successfully!",
+            data.message || "Payment proof submitted successfully!",
             true
         );
 
@@ -524,9 +562,7 @@ document.getElementById(
         await loadPaymentStatus();
 
         if (isOrganiser) {
-
             await loadAllPayments();
-
         }
 
     } catch (error) {
@@ -543,7 +579,6 @@ document.getElementById(
     }
 
 });
-
 
 // ==========================================
 // LOAD ALL GROUP PAYMENTS
@@ -617,9 +652,8 @@ async function loadAllPayments() {
                         </span>
                     </p>
 
-                    ${
-                        canVerify
-                            ? `
+                    ${canVerify
+                    ? `
                                 <div class="action-buttons">
 
                                     <button
@@ -641,8 +675,8 @@ async function loadAllPayments() {
 
                                 </div>
                             `
-                            : ""
-                    }
+                    : ""
+                }
 
                 </div>
 
