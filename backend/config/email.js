@@ -1,32 +1,48 @@
+const { google } = require("googleapis");
+
 const sendEmail = async ({ to, subject, html }) => {
     try {
-        const response = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                from: "HostelMart <onboarding@resend.dev>",
-                to: [to],
-                subject,
-                html
-            })
+        const oauth2Client = new google.auth.OAuth2(
+            process.env.GMAIL_CLIENT_ID,
+            process.env.GMAIL_CLIENT_SECRET
+        );
+
+        oauth2Client.setCredentials({
+            refresh_token: process.env.GMAIL_REFRESH_TOKEN
         });
 
-        const data = await response.json();
+        const gmail = google.gmail({
+            version: "v1",
+            auth: oauth2Client
+        });
 
-        if (!response.ok) {
-            console.error("Resend Email Error:", data);
-            throw new Error(data.message || "Email sending failed.");
-        }
+        const message = [
+            `From: HostelMart <${process.env.EMAIL_USER}>`,
+            `To: ${to}`,
+            `Subject: ${subject}`,
+            "MIME-Version: 1.0",
+            'Content-Type: text/html; charset="UTF-8"',
+            "",
+            html
+        ].join("\r\n");
 
-        console.log("Email sent successfully:", data.id);
+        const encodedMessage = Buffer
+            .from(message)
+            .toString("base64url");
 
-        return data;
+        const response = await gmail.users.messages.send({
+            userId: "me",
+            requestBody: {
+                raw: encodedMessage
+            }
+        });
+
+        console.log("Gmail email sent successfully:", response.data.id);
+
+        return response.data;
 
     } catch (error) {
-        console.error("Email Sending Failed:", error);
+        console.error("Gmail API Email Error:", error);
         throw error;
     }
 };
